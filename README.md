@@ -52,6 +52,7 @@ The static export output is written to `out/`.
 - `/`
 - `/tools`
 - `/tools/pdf`
+- `/tools/pdf/hwp-to-pdf` — local HWP/HWPX → PDF conversion, page images drawn by [rhwp](https://github.com/edwardkim/rhwp)
 - `/tools/image`
 - `/tools/ocr`
 - `/tools/video`

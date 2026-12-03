@@ -23,6 +23,7 @@ const EXACT_ERRORS_KO: Record<string, string> = {
   'Could not open this HWP or HWPX document. It may be damaged or unsupported.': '한글 문서를 열 수 없습니다. 파일이 손상되었거나 지원하지 않는 형식일 수 있습니다.',
   'Password-protected Hangul documents need to be unlocked before conversion.': '암호가 걸린 한글 문서입니다. 잠금을 해제한 사본으로 다시 시도하세요.',
   'Could not save the converted Hangul document.': '변환한 한글 문서를 저장하지 못했습니다.',
+  'Could not draw a page of this Hangul document.': '한글 문서의 페이지를 그리지 못했습니다. 파일이 손상되었거나 지원하지 않는 내용이 있을 수 있습니다.',
   'This browser cannot run the Hangul conversion engine. Try an updated browser.': '이 브라우저에서는 한글 변환을 실행할 수 없습니다. 최신 브라우저에서 다시 시도하세요.',
   'Could not load the Hangul conversion engine. Please try again.': '한글 변환 엔진을 불러오지 못했습니다. 다시 시도하세요.',
   'Select a ZIP file to extract.': '압축을 풀 ZIP 파일을 추가하세요.',
@@ -319,6 +320,8 @@ const STAGES_KO: Record<string, string> = {
   'Reading HWPX content': 'HWPX 읽는 중',
   'Loading Hangul conversion engine': '한글 변환 엔진을 불러오는 중',
   'Converting Hangul documents': '한글 문서를 변환하는 중',
+  'Opening Hangul document': '한글 문서를 여는 중',
+  'Saving PDF': 'PDF 저장 중',
   'Building HWPX document': 'HWPX 문서 만드는 중',
   'Building HWPX package': 'HWPX 파일 만드는 중',
   'Preparing OCR worker': '글자 인식 엔진 준비 중',
@@ -416,6 +419,8 @@ const METADATA_LABELS: Record<string, { en: string; ko: string }> = {
 };
 
 const METADATA_VALUES_KO: Record<string, string> = {
+  'Each page is saved as an image, so its text cannot be selected or searched. Fonts this device lacks are replaced with similar ones.':
+    '각 페이지를 이미지로 저장해 PDF 안의 글자는 선택하거나 검색할 수 없습니다. 이 기기에 없는 글꼴은 비슷한 글꼴로 바뀝니다.',
   'Some document content could not be saved. Check this file against the original.':
     '일부 내용을 저장하지 못했습니다. 결과 파일을 원본과 비교해 주세요.',
   'No recompressible JPEG images were found (text-only or non-JPEG images), so the original is returned unchanged.':

@@ -422,6 +422,7 @@ Object.assign(koToolNames, {
   'word-to-pdf': 'Word를 PDF로',
   'powerpoint-to-pdf': 'PowerPoint를 PDF로',
   'excel-to-pdf': 'Excel을 PDF로',
+  'hwp-to-pdf': '한글(HWP)을 PDF로',
   'html-to-pdf': 'HTML을 PDF로',
   'edit-pdf': 'PDF 편집',
   'pdf-sign': '시각 서명 추가',
@@ -438,6 +439,8 @@ Object.assign(koToolDescriptions, {
   'word-to-pdf': 'DOCX 텍스트 문서를 브라우저에서 PDF 페이지로 변환합니다.',
   'powerpoint-to-pdf': 'PPTX 슬라이드의 텍스트를 읽어 PDF 요약본으로 변환합니다.',
   'excel-to-pdf': 'Excel 시트 내용을 PDF 요약 페이지로 렌더링합니다.',
+  'hwp-to-pdf':
+    '한글 문서(HWP·HWPX)를 원본 페이지 모양 그대로 PDF로 만듭니다. 모든 변환은 브라우저에서 처리합니다. 각 페이지는 이미지로 저장되어 PDF 안의 글자는 선택할 수 없습니다. 여러 파일을 한 번에 넣어 변환할 수 있습니다.',
   'html-to-pdf': 'HTML 파일을 브라우저 안에서 렌더링한 뒤 PDF로 저장합니다.',
   'edit-pdf': '텍스트, 이미지, 메모, 강조 박스를 PDF 페이지 위에 추가합니다.',
   'pdf-sign': '텍스트 또는 이미지 서명을 PDF 페이지에 시각적으로 배치합니다. 암호학적·인증서 기반 전자서명이 아닙니다.',

@@ -102,6 +102,7 @@ const toolIcons: Record<string, LucideIcon> = {
   'pdf-to-pdfa': BadgeCheck,
   'pdf-to-hwpx': ArrowLeftRight,
   'hwp-hwpx': ArrowLeftRight,
+  'hwp-to-pdf': FileType2,
 
   'image-resize': Scaling,
   'image-compress': Minimize2,

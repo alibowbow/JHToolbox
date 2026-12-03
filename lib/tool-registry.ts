@@ -631,6 +631,40 @@ export const tools: ToolDefinition[] = [
     hiddenFromBrowse: true,
   },
   {
+    id: 'hwp-to-pdf',
+    name: 'HWP to PDF',
+    category: 'pdf',
+    description:
+      'Turn Hangul documents (HWP and HWPX) into PDFs that look like the original pages, right in your browser. Each page is saved as an image, so text in the PDF cannot be selected. Drop several files to convert them in one batch.',
+    accept: '.hwp,.hwpx',
+    multiple: true,
+    tags: ['hwp', 'hwpx', 'hangul', 'hancom', 'pdf', 'convert'],
+    browseGroups: ['new', 'convert'],
+    options: [
+      {
+        key: 'dpi',
+        label: 'Page image resolution (DPI)',
+        type: 'select',
+        defaultValue: 200,
+        options: [
+          { label: '144 DPI (smaller)', value: 144 },
+          { label: '200 DPI (recommended)', value: 200 },
+          { label: '300 DPI (sharpest)', value: 300 },
+        ],
+      },
+      {
+        key: 'imageFormat',
+        label: 'Page image format',
+        type: 'select',
+        defaultValue: 'png',
+        options: [
+          { label: 'PNG (sharp text/lines)', value: 'png' },
+          { label: 'JPEG (smaller, photos)', value: 'jpeg' },
+        ],
+      },
+    ],
+  },
+  {
     id: 'image-resize',
     name: 'Resize Image',
     category: 'image',
@@ -2207,6 +2241,7 @@ export const categories: ToolCategoryDefinition[] = [
       'word-to-pdf',
       'powerpoint-to-pdf',
       'excel-to-pdf',
+      'hwp-to-pdf',
       'image-to-pdf',
       'html-to-pdf',
       'pdf-to-pdfa',
