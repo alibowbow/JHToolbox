@@ -48,6 +48,7 @@ const TOOL_ALIASES: Record<string, string[]> = {
   'pdf-compare': ['비교', '차이', '다른 점', '대조'],
   'pdf-to-pdfa': ['보존', '아카이브', '장기 보관'],
   'pdf-to-hwpx': ['한글', '한컴', '아래아', '한글 문서', 'hwp'],
+  'hwp-to-pdf': ['한글', '한컴', '아래아한글', '한글 문서', '한글을 pdf로', 'hwp를 pdf로', 'hwpx를 pdf로', 'hwp pdf', 'hwp to pdf', 'hwpx to pdf'],
   'hwp-hwpx': ['한글', '한컴', '아래아한글', '한글 문서 변환', 'hwp to hwpx', 'hwpx to hwp', 'hwp를 hwpx로', 'hwpx를 hwp로'],
   'image-resize': ['크기', '사이즈', '리사이즈', '해상도', '픽셀', '늘리기', '줄이기'],
   'image-compress': ['용량', '줄이기', '압축', '경량화', '최적화', '작게'],

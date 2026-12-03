@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { inflateSync } from 'node:zlib';
 import { expect, test, type Page } from '@playwright/test';
 import JSZip from 'jszip';
+import { PDFDocument, PDFName, PDFRawStream } from 'pdf-lib';
 import { writeTextHwpx } from '../lib/hwpx/text-writer';
 
 async function downloadFirstResult(page: Page): Promise<{ name: string; bytes: Buffer }> {
@@ -49,6 +51,67 @@ test('Hangul batch conversion saves both document formats and reports a damaged 
     } finally {
       converted.free();
     }
+  }
+});
+
+/** Dark samples in each page image of a PDF made from canvas PNGs (pdf-lib stores them as Flate RGB). */
+async function inkPerPage(bytes: Uint8Array): Promise<number[]> {
+  const pdf = await PDFDocument.load(bytes);
+  return pdf.context
+    .enumerateIndirectObjects()
+    .map(([, object]) => object)
+    .filter((object): object is PDFRawStream =>
+      object instanceof PDFRawStream &&
+      object.dict.get(PDFName.of('Subtype')) === PDFName.of('Image') &&
+      object.dict.get(PDFName.of('ColorSpace')) === PDFName.of('DeviceRGB'),
+    )
+    .map((image) => inflateSync(image.contents).reduce((count, value) => count + (value < 128 ? 1 : 0), 0));
+}
+
+test('Hangul documents become PDFs of their pages and a damaged file is reported', async ({ page }) => {
+  const { initSync, HwpDocument } = await import('@rhwp/core');
+  const resolve = createRequire(`${process.cwd()}/package.json`).resolve;
+  initSync({ module: readFileSync(resolve('@rhwp/core/rhwp_bg.wasm')) });
+
+  const line = (text: string) => ({ text, fontSizePt: 16, bold: true, align: 'left' as const });
+  const hwpx = Buffer.from(await writeTextHwpx({
+    pages: [
+      { pageNumber: 1, widthPt: 595, heightPt: 842, lines: [line('한글 문서 PDF 변환'), line('First page')] },
+      { pageNumber: 2, widthPt: 595, heightPt: 842, lines: [line('두 번째 페이지'), line('Second page')] },
+    ],
+  }));
+  const document = new HwpDocument(hwpx);
+  const pageCount = document.pageCount();
+  const hwp = Buffer.from(document.exportHwp());
+  document.free();
+  expect(pageCount).toBeGreaterThanOrEqual(1);
+
+  await page.goto('/tools/pdf/hwp-to-pdf');
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: 'legacy.hwp', mimeType: 'application/x-hwp', buffer: hwp },
+    { name: 'damaged.hwp', mimeType: 'application/x-hwp', buffer: Buffer.from('broken') },
+    { name: 'standard.hwpx', mimeType: 'application/hwp+zip', buffer: hwpx },
+  ]);
+  await page.getByRole('button', { name: 'Run tool' }).click();
+  await expect(page.getByRole('alert').filter({ hasText: 'damaged.hwp' })).toContainText('Could not open');
+  await expect(page.getByText('legacy.pdf', { exact: true })).toBeVisible();
+  await expect(page.getByText('standard.pdf', { exact: true })).toBeVisible();
+
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download all', exact: true }).click();
+  const zip = await JSZip.loadAsync(readFileSync((await (await download).path())!));
+  expect(Object.keys(zip.files).sort()).toEqual(['legacy.pdf', 'standard.pdf']);
+  for (const name of Object.keys(zip.files)) {
+    const bytes = await zip.files[name].async('uint8array');
+    const pdf = await PDFDocument.load(bytes);
+    expect(pdf.getPageCount()).toBe(pageCount);
+    const { width, height } = pdf.getPage(0).getSize();
+    expect(Math.round(width)).toBe(595);
+    expect(Math.round(height)).toBe(842);
+    // Every page image has text drawn on it, not just a white sheet.
+    const ink = await inkPerPage(bytes);
+    expect(ink).toHaveLength(pageCount);
+    for (const samples of ink) expect(samples).toBeGreaterThan(500);
   }
 });
 

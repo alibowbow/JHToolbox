@@ -69,7 +69,7 @@ const IMAGE_TOOLS = new Set([
   'svg-png',
 ]);
 
-const HANGUL_TOOLS = new Set(['pdf-to-hwpx', 'hwpx-to-pdf', 'hwp-hwpx']);
+const HANGUL_TOOLS = new Set(['pdf-to-hwpx', 'hwpx-to-pdf', 'hwp-hwpx', 'hwp-to-pdf']);
 
 const OCR_TOOLS = new Set(['ocr-image-to-text', 'ocr-pdf-to-text']);
 const MEDIA_TOOLS = new Set([
@@ -177,6 +177,11 @@ async function dispatchTool(ctx: ProcessContext): Promise<ProcessedFile[]> {
   if (ctx.toolId === 'hwp-hwpx') {
     const { processHwpConversion } = await import('@/lib/processors/hwp-converter');
     return await processHwpConversion(ctx);
+  }
+
+  if (ctx.toolId === 'hwp-to-pdf') {
+    const { processHwpToPdf } = await import('@/lib/processors/hwp-pdf');
+    return await processHwpToPdf(ctx);
   }
 
   if (HANGUL_TOOLS.has(ctx.toolId)) {
